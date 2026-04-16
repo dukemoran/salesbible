@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenant Rep Sales Bible — CBRE Moran Team</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap');
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #122040;
+    --navy-light: #1E3058;
+    --gold: #C8973A;
+    --gold-light: #E0B460;
+    --gold-pale: #F5E8CC;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --gray-100: #F4F4F2;
+    --gray-200: #E8E5DF;
+    --gray-400: #B0ACA4;
+    --gray-600: #6B6760;
+    --gray-800: #2E2C28;
+    --green: #1E5C3A;
+    --green-light: #EBF5EF;
+    --red-light: #FBF0EE;
+    --red: #8B2B1E;
+    --blue-light: #EBF2FB;
+    --blue: #1B4F8A;
+    --amber-light: #FDF4E3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--cream);
+    color: var(--gray-800);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* SIDEBAR NAV */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--navy);
+    overflow-y: auto;
+    z-index: 100;
+    padding-bottom: 40px;
+  }
+
+  #sidebar-header {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid rgba(200,151,58,0.25);
+  }
+
+  #sidebar-header .logo-line {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  #sidebar-header .sub-line {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(200,151,58,0.6);
+    padding: 20px 24px 6px;
+  }
+
+  .nav-item {
+    display: block;
+    padding: 8px 24px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    color: var(--gold-light);
+    background: rgba(200,151,58,0.08);
+    border-left-color: var(--gold);
+  }
+
+  /* MAIN CONTENT */
+  #main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* TOP BANNER */
+  #hero {
+    background: var(--navy);
+    padding: 56px 64px 48px;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  #hero .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  #hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  #hero .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 56px 64px;
+    border-bottom: 1px solid var(--gray-200);
+    display: none;
+  }
+
+  .section.active { display: block; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--gray-600);
+    font-weight: 300;
+    margin-bottom: 36px;
+    max-width: 700px;
+    line-height: 1.65;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 32px 0 12px;
+  }
+
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-600);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 24px 0 8px;
+  }
+
+  p { margin-bottom: 14px; color: var(--gray-800); }
+
+  /* VALUE PROP CARDS */
+  .vp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .vp-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 22px 24px;
+    border-left: 4px solid var(--gold);
+    transition: box-shadow 0.2s;
+  }
+
+  .vp-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+  .vp-card .vp-number {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .vp-card .vp-headline {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .vp-card .vp-body {
+    font-size: 13.5px;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .vp-card .vp-proof {
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* SCRIPT BLOCKS */
+  .script-block {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 16px 0 24px;
+    position: relative;
+  }
+
+  .script-block .script-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .script-block p, .script-block li {
+    color: rgba(255,255,255,0.88);
+    font-size: 14.5px;
+    line-height: 1.75;
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 10px;
+  }
+
+  .script-block em {
+    color: rgba(200,151,58,0.9);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .script-block .branch {
+    background: rgba(200,151,58,0.12);
+    border-left: 2px solid var(--gold);
+    padding: 10px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+  }
+
+  .script-block .branch .branch-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  /* QUESTION CARDS */
+  .q-list { margin: 16px 0; }
+  .q-item {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .q-item .q-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .q-item .q-text {
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .q-item .q-why {
+    font-size: 12px;
+    color: var(--gray-600);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* STAGE PIPELINE */
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+    margin: 24px 0 36px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .stage-pill {
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    border-right: 1px solid var(--gray-200);
+    transition: background 0.15s;
+  }
+
+  .stage-pill:last-child { border-right: none; }
+  .stage-pill:hover { background: var(--gray-100); }
+  .stage-pill.selected { background: var(--navy); }
+
+  .stage-pill .stage-num {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .stage-pill .stage-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-top: 4px;
+  }
+
+  .stage-pill.selected .stage-name { color: var(--white); }
+  .stage-pill.selected .stage-num { color: var(--gold-light); }
+
+  .stage-detail {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  .stage-detail.active { display: block; }
+
+  .stage-detail .stage-detail-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .stage-detail .stage-detail-goal {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  /* CADENCE */
+  .cadence-timeline {
+    position: relative;
+    margin: 24px 0;
+  }
+
+  .cadence-step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .cadence-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    width: 2px;
+    height: calc(100% - 12px);
+    background: var(--gray-200);
+  }
+
+  .cadence-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .dot-email { background: var(--blue-light); color: var(--blue); }
+  .dot-call { background: var(--green-light); color: var(--green); }
+  .dot-linkedin { background: var(--amber-light); color: #7A5200; }
+  .dot-recycle { background: var(--gray-100); color: var(--gray-600); }
+
+  .cadence-content {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    flex: 1;
+  }
+
+  .cadence-content .c-day {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+
+  .cadence-content .c-action {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 3px 0;
+  }
+
+  .cadence-content .c-note {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.55;
+  }
+
+  /* EMAIL TEMPLATES */
+  .email-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .email-header {
+    background: var(--gray-100);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .email-header .email-type {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .email-header .email-subject {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-top: 2px;
+  }
+
+  .email-body {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--gray-800);
+    white-space: pre-line;
+  }
+
+  /* OBJECTION HANDLING */
+  .objection-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .objection-header {
+    background: var(--red-light);
+    padding: 14px 20px;
+    border-left: 4px solid var(--red);
+  }
+
+  .objection-header .obj-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2px;
+  }
+
+  .objection-header .obj-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .objection-response {
+    padding: 16px 20px;
+    border-left: 4px solid var(--green);
+  }
+
+  .objection-response .resp-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .objection-response p {
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* UTILITY */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .info-box {
+    background: var(--blue-light);
+    border: 1px solid #B8D4F0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+
+  .info-box .info-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+
+  .info-box p { color: var(--blue); font-size: 14px; margin: 0; }
+
+  .gold-box {
+    background: var(--amber-light);
+    border: 1px solid #E5D0A0;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+
+  .gold-box .gold-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .gold-box ul { padding-left: 18px; }
+  .gold-box li { font-size: 13.5px; color: var(--gray-800); margin-bottom: 5px; line-height: 1.55; }
+
+  ul.checklist { list-style: none; padding: 0; }
+  ul.checklist li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+    font-size: 14px;
+    color: var(--gray-800);
+    border-bottom: 1px solid var(--gray-100);
+  }
+  ul.checklist li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  ul.plain-list { padding-left: 18px; }
+  ul.plain-list li {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--gray-800);
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin: 2px;
+  }
+
+  .tag-tech { background: var(--blue-light); color: var(--blue); }
+  .tag-life { background: var(--green-light); color: var(--green); }
+  .tag-gold { background: var(--gold-pale); color: #7A5200; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .stat-box {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 22px 20px;
+    text-align: center;
+  }
+
+  .stat-box .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-box .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--gray-200);
+    margin: 32px 0;
+  }
+
+  @media print {
+    #sidebar { display: none; }
+    #main { margin-left: 0; }
+    .section { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <div class="logo-line">CBRE Moran Team</div>
+    <div class="sub-line">Tenant Rep Sales Bible · 2026</div>
+  </div>
+
+  <div class="nav-section-label">Foundation</div>
+  <a class="nav-item active" onclick="showSection('overview')">Overview & How to Use</a>
+  <a class="nav-item" onclick="showSection('market')">Bay Area Market Intel</a>
+
+  <div class="nav-section-label">Value Propositions</div>
+  <a class="nav-item" onclick="showSection('vp-cbre')">Why CBRE</a>
+  <a class="nav-item" onclick="showSection('vp-team')">Why the Moran Team</a>
+  <a class="nav-item" onclick="showSection('vp-tenrep')">Why Tenant Rep Matters</a>
+
+  <div class="nav-section-label">Cold Outreach</div>
+  <a class="nav-item" onclick="showSection('cold-call')">Cold Call Scripts</a>
+  <a class="nav-item" onclick="showSection('voicemail')">Voicemail Scripts</a>
+  <a class="nav-item" onclick="showSection('emails')">Email Templates</a>
+  <a class="nav-item" onclick="showSection('cadence')">Outreach Cadence</a>
+
+  <div class="nav-section-label">Discovery & Pitch</div>
+  <a class="nav-item" onclick="showSection('discovery')">Discovery Questions</a>
+  <a class="nav-item" onclick="showSection('pain')">Pain → Value Prop Map</a>
+  <a class="nav-item" onclick="showSection('objections')">Objection Handling</a>
+
+  <div class="nav-section-label">Deal Execution</div>
+  <a class="nav-item" onclick="showSection('deal-cycle')">Deal Cycle Stages</a>
+  <a class="nav-item" onclick="showSection('negotiation')">Negotiation Playbook</a>
+  <a class="nav-item" onclick="showSection('lifecycle')">Client Lifecycle</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="eyebrow">CBRE Moran Team · Bay Area Tenant Representation</div>
+    <h1>The Sales Bible</h1>
+    <div class="hero-sub">Your complete playbook for prospecting, pitching, and closing — from cold call to signed lease. Built around the Bay Area market and the full weight of CBRE behind you.</div>
+  </div>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section id="overview" class="section active">
+    <div class="section-eyebrow">Start Here</div>
+    <h2 class="section-title">How to Use This Playbook</h2>
+    <p class="section-subtitle">This is your operating manual. It's not meant to be read once — it's meant to be lived in. Memorize the value props. Drill the cold call scripts. Use the cadence religiously. Every section connects to the next.</p>
+
+    <div class="three-col">
+      <div class="vp-card" style="border-left-color: var(--blue);">
+        <div class="vp-number">Step 1</div>
+        <div class="vp-headline">Know Your Value</div>
+        <p class="vp-body">Before you pick up the phone, internalize the CBRE and Moran Team value props. You need to know them cold — because they're the answer to every objection and every "so what?"</p>
+      </div>
+      <div class="vp-card" style="border-left-color: var(--green);">
+        <div class="vp-number">Step 2</div>
+        <div class="vp-headline">Execute the Cadence</div>
+        <p class="vp-body">Prospecting is a system. Follow the 12-touch, 28-day outreach cadence. The brokers who win are the ones who never fall off a prospect. Consistency beats brilliance.</p>
+      </div>
+      <div class="vp-card" style="border-left-color: var(--gold);">
+        <div class="vp-number">Step 3</div>
+        <div class="vp-headline">Find Pain, Deliver Value</div>
+        <p class="vp-body">Your job on every call is to find pain first, then match your value props to it. Never lead with features. Lead with questions. The broker who asks the best questions wins the mandate.</p>
+      </div>
+    </div>
+
+    <h3>Your Target Universe</h3>
+    <div class="two-col">
+      <div>
+        <h4>Primary Targets</h4>
+        <ul class="plain-list">
+          <li><strong>Tech companies</strong> — seed through late-stage, Series A–D, with 10–500 employees. Watch for VC funding announcements.</li>
+          <li><strong>AI companies</strong> — the hottest segment in Bay Area right now. Anthropic, xAI, Databricks et al. are expanding rapidly. Target AI-adjacent firms too.</li>
+          <li><strong>Life sciences</strong> — biotech, pharma, medical devices. Particularly Peninsula/San Mateo (one of the highest concentrations of life science in the world).</li>
+          <li><strong>Professional services</strong> — law firms, financial services, consulting. Stable, repeat clients.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trigger Events to Watch</h4>
+        <ul class="checklist">
+          <li>VC funding rounds announced (Crunchbase, TechCrunch)</li>
+          <li>Lease expirations 18–24 months out (CoStar)</li>
+          <li>Headcount growth on LinkedIn</li>
+          <li>Job postings spike (signals expansion)</li>
+          <li>Sublease space listed (tenant in distress)</li>
+          <li>New exec hire (new decision-maker)</li>
+          <li>Lease renewal options expiring</li>
+          <li>M&A activity (office consolidation)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gold-box">
+      <div class="gold-title">The #1 Rule of This Business</div>
+      <ul>
+        <li>Every company is either in the market, about to be in the market, or should be in the market. Your job is to find the ones where you can add value <em>right now</em> — and stay top of mind for everyone else.</li>
+        <li>Real estate is relationship-driven. The broker who calls most consistently, provides the most value, and is easiest to work with wins the business. You don't need to be the smartest person in the room. You need to be the most prepared and most persistent.</li>
+        <li>Landlords pay both sides of the commission. Tenant rep costs the client nothing. This is one of the easiest value pitches in professional services.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== MARKET INTEL ===================== -->
+  <section id="market" class="section">
+    <div class="section-eyebrow">Know Your Market</div>
+    <h2 class="section-title">Bay Area Market Intelligence</h2>
+    <p class="section-subtitle">You are the expert. Prospects don't have time to track the market — that's what they're paying you for. Have these facts loaded and ready to deploy in every call and meeting.</p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <span class="stat-num">28%</span>
+        <div class="stat-label">SF overall vacancy (Q1 2026) — down 370 bps YoY. Recovering, but still elevated.</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">3.4M</span>
+        <div class="stat-label">SF leasing in Q1 2026 — up 43% YoY. Strongest since 2019.</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">14</span>
+        <div class="stat-label">Bay Area entries in top 100 US office leases in 2025 — most in the nation alongside NYC.</div>
+      </div>
+    </div>
+
+    <h3>The Flight-to-Quality Story (Your Most Important Narrative)</h3>
+    <div class="info-box">
+      <div class="info-title">The Market Narrative Right Now</div>
+      <p>Prime and Class A space is recovering fast. Trophy assets are back to near-2019 rent levels. But Class B/C remains challenged. The spread between best-in-class and commodity is the widest it's ever been. This is the tenant rep opportunity: helping clients understand where to play, what leverage they have, and when the window to act starts closing.</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h4>SF & North Bay</h4>
+        <ul class="plain-list">
+          <li>Office leasing hit a <strong>6-year high in 2025</strong> — 9.38M SF for the year</li>
+          <li>AI companies and tech driving virtually all momentum — Sierra AI (258K SF at 185 Berry), OpenAI, Nvidia, Anthropic</li>
+          <li>Net absorption positive for 5 consecutive quarters as of Q1 2026</li>
+          <li>Vacancy fell 3.7% during 2025 — largest annual decline since 2011</li>
+          <li>Sublease availability down 15% YoY to 4.6M SF — lowest since early 2020</li>
+          <li>Zero new construction in the pipeline — supply constrained</li>
+          <li>Average effective rents at $79.67/SF — nearly back to 2019 levels</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Peninsula / South Bay</h4>
+        <ul class="plain-list">
+          <li>Peninsula vacancy 21.7% at YE 2025, with positive absorption 3 consecutive quarters</li>
+          <li>Class A and newly delivered assets capturing ~60% of leasing volume</li>
+          <li>San Mateo County has one of the <strong>highest concentrations of life science companies in the world</strong></li>
+          <li>Databricks signed 3 Bay Area leases including major Sunnyvale commitment</li>
+          <li>Life sciences vacancies nationally rising — meaning Bay Area life science tenants have real leverage</li>
+          <li>1.3M SF under construction on Peninsula, primarily BTS</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>What This Means for Tenants (Your Pitch)</h3>
+    <div class="vp-grid">
+      <div class="vp-card">
+        <div class="vp-headline">Window of Leverage Is Narrowing</div>
+        <p class="vp-body">Tenants who act now — before the market fully recovers — will lock in concessions (free rent, TI, below-market base rent) that won't exist in 18 months. Especially in SF proper where vacancy is compressing fastest.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-headline">Best Space Going Fast</div>
+        <p class="vp-body">Prime buildings are already competitive. As of Q1 2026, prime vacancy is 4.8 percentage points tighter than non-prime. Tenants wanting trophy space need to move now. Their best options won't be there next year.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-headline">No New Supply Coming</div>
+        <p class="vp-body">With zero construction in the pipeline and limited speculative development, the supply glut is being absorbed by demand. When it clears, rents go up and concessions disappear. History is very clear on this.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-headline">Life Science: Real Leverage</div>
+        <p class="vp-body">US life sciences vacancy is 23.4% nationally. Landlords are negotiating hard. For life science tenants, now is the single best time in a decade to renegotiate, expand, or relocate to better space on better terms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY CBRE ===================== -->
+  <section id="vp-cbre" class="section">
+    <div class="section-eyebrow">Value Proposition #1</div>
+    <h2 class="section-title">Why CBRE</h2>
+    <p class="section-subtitle">CBRE is not just the largest commercial real estate firm in the world — it's the firm with the most data, the deepest relationships, and the broadest platform. These are the reasons clients choose CBRE, and how you translate them into value for Bay Area tenants.</p>
+
+    <div class="vp-grid">
+      <div class="vp-card">
+        <div class="vp-number">VP 01</div>
+        <div class="vp-headline">Unmatched Market Intelligence</div>
+        <p class="vp-body">CBRE is the only firm with real-time proprietary data through VTS Lease — giving our brokers market insights unavailable anywhere else. We're not reading the same CoStar reports as everyone else. We see live deal flow, live touring activity, and live absorption metrics.</p>
+        <p class="vp-proof">→ "We see what's happening before it shows up in the market data."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">VP 02</div>
+        <div class="vp-headline">Both Sides of the Table</div>
+        <p class="vp-body">Because CBRE represents major landlords AND tenants across the Bay Area, we know exactly what landlords will accept. We know their pressure points, their financing situations, their vacancy stress. We walk into every negotiation knowing the other side's playbook.</p>
+        <p class="vp-proof">→ "We don't just negotiate leases — we know what the landlord will accept on day one."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">VP 03</div>
+        <div class="vp-headline">Global Platform, Local Execution</div>
+        <p class="vp-body">For any company with multi-market footprint — or any company that may expand beyond the Bay Area — CBRE can seamlessly coordinate across 100+ countries. One relationship, global execution. No other firm matches this depth.</p>
+        <p class="vp-proof">→ "When you open your next office in Austin or NYC or London, we're already there."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">VP 04</div>
+        <div class="vp-headline">Full-Service Platform</div>
+        <p class="vp-body">Beyond leasing: CBRE offers project management, facilities management, workplace strategy, valuation, capital markets, and sublease disposition — all under one roof. The tenant who hires CBRE for leasing has access to every real estate service they'll ever need.</p>
+        <p class="vp-proof">→ "We don't just find you a space. We can build it out, run it, and eventually sublease it for you."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">VP 05</div>
+        <div class="vp-headline">Dedicated Life Sciences Practice</div>
+        <p class="vp-body">CBRE has a specialized life sciences practice in the Bay Area led by dedicated Vice Chairs. Lab buildouts, regulated manufacturing, specialized MEP requirements — we have the exact expertise for the most complex life science real estate. Not a generalist team pretending.</p>
+        <p class="vp-proof">→ "We've built more labs in the Bay Area than anyone. We know what your build-out will actually cost."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">VP 06</div>
+        <div class="vp-headline">Transaction Volume = Better Deals</div>
+        <p class="vp-body">CBRE closes more transactions in the Bay Area than any competitor. Landlords want to do business with CBRE brokers because the volume is there. That relationship capital translates directly into better terms, faster deal-making, and concessions other brokers can't get.</p>
+        <p class="vp-proof">→ "Landlords pick up our calls. They want to close deals with us."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">VP 07</div>
+        <div class="vp-headline">Best-in-Class Research</div>
+        <p class="vp-body">CBRE's research team produces the most cited, most comprehensive market reports in the industry. Our clients make decisions based on data, not gut feel. Every recommendation we make is backed by the deepest proprietary dataset in commercial real estate.</p>
+        <p class="vp-proof">→ "Our clients know they're not guessing. They have the data."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">VP 08</div>
+        <div class="vp-headline">Workplace Strategy & Project Mgmt</div>
+        <p class="vp-body">CBRE's project management team handles design, permitting, construction, and delivery. For tenants executing complex buildouts — tech campuses, lab buildouts, creative offices — having the PM team on the same platform as the brokerage compresses timelines and reduces risk.</p>
+        <p class="vp-proof">→ "We've reduced buildout timelines by months because we're not handing off to a stranger."</p>
+      </div>
+    </div>
+
+    <h3>CBRE vs. The Competition — Talking Points</h3>
+    <div class="two-col">
+      <div class="objection-card">
+        <div class="objection-header" style="background: var(--gray-100); border-left-color: var(--gray-600);">
+          <div class="obj-label">vs. JLL</div>
+          <div class="obj-text">JLL has comparable global footprint</div>
+        </div>
+        <div class="objection-response">
+          <p>JLL is strong globally but CBRE has more Bay Area deal volume, more proprietary data through VTS, and a deeper landlord relationship network in this specific market. In the Bay Area specifically, CBRE is #1 by transaction count and team depth. This is our backyard.</p>
+        </div>
+      </div>
+      <div class="objection-card">
+        <div class="objection-header" style="background: var(--gray-100); border-left-color: var(--gray-600);">
+          <div class="obj-label">vs. Cushman & Wakefield</div>
+          <div class="obj-text">Cushman focuses on tenant-only rep</div>
+        </div>
+        <div class="objection-response">
+          <p>Because CBRE represents major landlords, our brokers have insider knowledge that pure tenant-rep-only firms simply don't have. We know what buildings are struggling, what concession packages are available, and what will close. That intelligence is priceless in a negotiation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY MORAN TEAM ===================== -->
+  <section id="vp-team" class="section">
+    <div class="section-eyebrow">Value Proposition #2</div>
+    <h2 class="section-title">Why the Moran Team</h2>
+    <p class="section-subtitle">Being at CBRE is the floor. The Moran Team is the ceiling — one of the largest and most active teams in California, with the depth and deal velocity that translates directly into better outcomes for clients.</p>
+
+    <div class="gold-box">
+      <div class="gold-title">The Moran Team Elevator Pitch</div>
+      <ul>
+        <li>One of the largest tenant representation teams in California, operating within CBRE's Bay Area platform</li>
+        <li>Deep specialization in tech and life sciences — the two dominant industries shaping Bay Area real estate right now</li>
+        <li>Dual-sided expertise: our landlord rep work means we see what landlords will accept and what they're afraid of</li>
+        <li>Boutique-level service with institutional-level resources — you get senior attention, not junior handoffs</li>
+        <li>Track record of getting clients into better space, on better terms, with fewer surprises</li>
+      </ul>
+    </div>
+
+    <div class="vp-grid">
+      <div class="vp-card">
+        <div class="vp-number">TEAM 01</div>
+        <div class="vp-headline">Scale = Leverage for Every Client</div>
+        <p class="vp-body">Our deal volume means landlords compete harder for our clients' business. When you're known in the market as a major team, landlords extend concessions to stay in our deal flow. Every client we bring benefits from the team's reputation and relationships.</p>
+        <p class="vp-proof">→ "Landlords know when a Moran Team client is in the market. They want that deal."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">TEAM 02</div>
+        <div class="vp-headline">Insider Knowledge from Both Sides</div>
+        <p class="vp-body">Our landlord rep work is a secret weapon for tenant clients. We know the financial pressures on specific buildings, which landlords need to fill space vs. which can afford to wait, and what deals are getting done off-market. Our tenants walk in armed with intelligence their competitors don't have.</p>
+        <p class="vp-proof">→ "We know the buildings that have loan covenants coming due. That's negotiating power."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">TEAM 03</div>
+        <div class="vp-headline">We See Around Every Corner</div>
+        <p class="vp-body">Most brokers handle the obvious items. We negotiate the things most clients don't even know to ask for: HVAC exclusivity, generator rights, signage above the 10th floor, ROFR/ROFO on adjacent space, lease buyout options. The fine print is where real value lives.</p>
+        <p class="vp-proof">→ "We've saved clients millions on provisions they didn't know were negotiable."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">TEAM 04</div>
+        <div class="vp-headline">End-to-End Accountability</div>
+        <p class="vp-body">We don't hand clients off after the LOI is signed. We're in the lease negotiation, the TI process, the construction oversight, and we remain your resource throughout the tenancy. When your lease is up for renewal, we know your space and your business better than anyone.</p>
+        <p class="vp-proof">→ "We're not deal-and-done. We're your real estate advisors for the life of your lease."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">TEAM 05</div>
+        <div class="vp-headline">Off-Market Access</div>
+        <p class="vp-body">A significant percentage of our deals are sourced before they hit the market. Our network of building owners, developers, and landlord contacts means our clients see opportunities — and have time to act on them — before they're public. In a recovering market, timing is everything.</p>
+        <p class="vp-proof">→ "Some of our best deals never made it to CoStar. Our clients had a 60-day head start."</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">TEAM 06</div>
+        <div class="vp-headline">Tech & Life Science Specialization</div>
+        <p class="vp-body">We understand the specific needs of tech and life science tenants: rapid scaling requirements, lab infrastructure, data center considerations, LEED and ESG priorities, flexible co-working hybrid strategies. We're not generalists. We speak your industry's language.</p>
+        <p class="vp-proof">→ "We've done 50 life science deals. We know what Class B lab space really costs to build out."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY TENANT REP ===================== -->
+  <section id="vp-tenrep" class="section">
+    <div class="section-eyebrow">Value Proposition #3</div>
+    <h2 class="section-title">Why Tenant Rep Matters</h2>
+    <p class="section-subtitle">Before you can sell yourself, you have to sell the concept. Many prospects don't fully understand what tenant representation is, why it's free, and what they're leaving on the table by going direct.</p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <span class="stat-num">Free</span>
+        <div class="stat-label">Tenant rep costs the tenant nothing. Landlords pay 100% of broker commissions on both sides.</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">15–25%</span>
+        <div class="stat-label">Better overall lease economics when tenants use professional representation (CBRE data).</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">$MM</span>
+        <div class="stat-label">Lease value difference over 5–10 year term from TI, free rent, base rent, and concession negotiation.</div>
+      </div>
+    </div>
+
+    <h3>The Core Tenant Rep Pitch — Memorize This</h3>
+    <div class="script-block">
+      <div class="script-label">Tenant Rep Explanation Script</div>
+      <p>"Here's the thing a lot of companies don't realize: <em>tenant representation costs you nothing</em>. Landlords pay both sides of the commission regardless of whether you have a broker or not. If you walk into a negotiation without your own rep, the landlord's broker keeps the full commission — and they're legally obligated to serve the landlord's interests, not yours.</p>
+      <p>What you get with us is your own advocate — someone whose fiduciary duty is entirely to you. And because we do this every day, across every building in the Bay Area, we know exactly what the market is bearing, what landlords will accept, and what's negotiable that most people don't even know to ask for.</p>
+      <p>Companies we represent consistently walk away with more TI, more free rent, lower base rent, and better lease protections than they would have gotten going direct. That's not an opinion — it's what the data shows, and it's what our track record proves."</p>
+    </div>
+
+    <h3>The Specific Things We Negotiate That Clients Miss</h3>
+    <div class="vp-grid">
+      <div class="vp-card">
+        <div class="vp-headline">Tenant Improvement Allowance (TI)</div>
+        <p class="vp-body">Landlords routinely give 20–50% more TI to tenants represented by strong brokers. We know what TI is being given in comparable deals right now — and we use that data to benchmark and maximize yours. In a $5M buildout, even 10% more TI is $500K back in your pocket.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-headline">Free Rent Periods</div>
+        <p class="vp-body">We negotiate 3–12 months of free rent depending on market conditions and your leverage. In today's market, with vacancy still elevated in many submarkets, we're getting 6+ months of free rent on direct deals. That's your first 6 months of occupancy cost eliminated.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-headline">Renewal & Expansion Options</div>
+        <p class="vp-body">Locking in your right to renew at a capped rate, or your right of first offer on adjacent space, is priceless in a recovering market. By year 5 of your lease, these options could save you millions — but only if they were negotiated up front.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-headline">Operating Expense Caps & Audits</div>
+        <p class="vp-body">NNN leases expose tenants to uncapped operating expense increases. We negotiate caps on CAM increases, audit rights, and exclusions for capital improvements. Unchecked NNN escalation is one of the most common hidden cost blowups we prevent.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-headline">Termination & Contraction Rights</div>
+        <p class="vp-body">In a volatile business environment, the ability to exit or right-size your space is critical. We negotiate termination options, contraction rights, and sublease flexibility that most tenants never think to ask for — until they need them.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-headline">The Hidden Lease Clauses</div>
+        <p class="vp-body">Assignment rights, SNDA agreements, estoppel certificates, HVAC exclusivity, signage rights, parking ratios, relocation rights, co-tenancy provisions — each of these is a negotiable point with real dollar value. We fight for all of them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COLD CALL SCRIPTS ===================== -->
+  <section id="cold-call" class="section">
+    <div class="section-eyebrow">Cold Outreach</div>
+    <h2 class="section-title">Cold Call Scripts</h2>
+    <p class="section-subtitle">Your goal on a cold call is not to close business. It's to earn 5 more minutes. Be human, be specific, ask one good question. Get them talking. These scripts are frameworks — not cages. Adapt to every conversation.</p>
+
+    <h3>The Opening — First 20 Seconds</h3>
+    <div class="script-block">
+      <div class="script-label">Standard Cold Open (Direct to Decision Maker)</div>
+      <p>"Hey [Name] — this is [Your Name] with CBRE. <em>Quick question</em> — do you have 90 seconds?"</p>
+      <div class="branch">
+        <div class="branch-label">If Yes →</div>
+        <p>"Perfect. I'm on the Moran Team at CBRE — we're one of the largest tenant rep teams in California, and I exclusively represent companies like yours on the tenant side. I've been tracking your growth — [something specific: funding round / headcount growth / job postings] — and wanted to reach out because companies in your position usually have real estate questions they haven't had time to address yet. <em>When does your current lease come up?</em>"</p>
+      </div>
+      <div class="branch">
+        <div class="branch-label">If Bad Time →</div>
+        <p>"Totally understand. When's a better time this week — morning or afternoon?"</p>
+      </div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">Trigger Event Open (Post-Funding Round)</div>
+      <p>"Hey [Name], this is [Your Name] with CBRE. Congrats on the [Series X] — saw the news this week. I'm on the tenant rep side at CBRE, and I reach out to companies right after a funding announcement because that's usually when real estate starts getting complicated fast. <em>Is your current space going to be able to support where you're headed over the next 12 to 18 months?</em>"</p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">Lease Expiration Open (When You Have Expiration Data)</div>
+      <p>"Hi [Name], this is [Your Name] with CBRE. I'm reaching out because I pulled your lease comps in [submarket] and it looks like your space at [address] may be coming up for renewal in the next year or two — is that right? [Listen.] Perfect. The reason I'm calling now and not 6 months from now is that the window to negotiate the best terms is actually opening right now, and tenants who start the process early walk away with significantly better economics. <em>Have you had a chance to think about what you want your space situation to look like going forward?</em>"</p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">Referral / Warm Introduction Open</div>
+      <p>"Hi [Name], this is [Your Name] — I'm with CBRE on the tenant rep side. [Referral Name] suggested I reach out — we just helped his team find their new space in [area] and he thought you might be going through something similar. Do you have 2 minutes? I just have one quick question about your current setup."</p>
+    </div>
+
+    <h3>The Elevator Pitch (30 seconds)</h3>
+    <div class="script-block">
+      <div class="script-label">Core Elevator Pitch — Memorize This</div>
+      <p>"We're on the Moran Team at CBRE — one of the largest tenant rep teams in California. We exclusively represent companies on the <em>tenant side</em> of commercial real estate deals in the Bay Area. That means we do everything from finding space and running the negotiation, to managing the build-out and structuring renewal options years down the road.</p>
+      <p>What makes us different from just calling up landlords directly is that we know what landlords will accept, what concessions are available right now, and what terms most companies never think to negotiate. <em>And our fee is paid entirely by the landlord — there's zero cost to you.</em>"</p>
+    </div>
+
+    <h3>The Close for a Meeting</h3>
+    <div class="script-block">
+      <div class="script-label">Closing for the Next Step</div>
+      <p>"Look — I'm not asking you to make any decisions today. What I'd like to do is a 30-minute market briefing — no obligation, no pitch. I'll pull together what comparable companies in your space are paying right now, what TI and free rent packages landlords are offering, and give you a clear picture of your options. You'll know exactly where you stand. Does next [Tuesday or Thursday] work?"</p>
+      <div class="branch">
+        <div class="branch-label">If Not Ready →</div>
+        <p>"Totally fair. Can I send you a quick note with the current market snapshot for [their submarket]? Then if anything changes or your timeline shifts, you have my number. What's the best email?"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VOICEMAIL ===================== -->
+  <section id="voicemail" class="section">
+    <div class="section-eyebrow">Cold Outreach</div>
+    <h2 class="section-title">Voicemail Scripts</h2>
+    <p class="section-subtitle">Voicemails are not about closing — they're about creating enough curiosity that they call back or respond when you email. Keep them under 25 seconds. Reference something specific. Create a reason to connect.</p>
+
+    <div class="script-block">
+      <div class="script-label">Standard Voicemail (10–15 seconds)</div>
+      <p>"Hey [Name], it's [Your Name] with CBRE — [phone number]. I have some current market data on [their submarket] I think would be valuable given your lease timeline. Give me a call back when you have 5 minutes — [phone number again]. Thanks."</p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">Post-Funding Voicemail</div>
+      <p>"[Name], this is [Your Name] from CBRE — [number]. Just saw [company's] funding announcement — congrats. I work exclusively on the tenant side and I've helped a few companies in your position navigate exactly this moment. I have 5 minutes of data that might surprise you. Call me back — [number]."</p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-label">Market Intelligence Voicemail</div>
+      <p>"Hey [Name], [Your Name] from CBRE — [number]. I pulled the Q1 2026 data for [their submarket] and there's a window right now that most tenants aren't aware of yet. Would love 10 minutes to walk you through it. [Number]. Talk soon."</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-title">Voicemail Strategy</div>
+      <p>Leave a max of 2 voicemails per contact per cadence cycle. The goal isn't volume — it's pairing the voicemail with an email sent within 10 minutes of the call. Prospects who hear your voice and see your name in their inbox are 3x more likely to respond than email alone.</p>
+    </div>
+  </section>
+
+  <!-- ===================== EMAIL TEMPLATES ===================== -->
+  <section id="emails" class="section">
+    <div class="section-eyebrow">Cold Outreach</div>
+    <h2 class="section-title">Email Templates</h2>
+    <p class="section-subtitle">Keep emails short. No one reads 300-word prospecting emails. 4–6 lines max. One ask. Personalize the first line.</p>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-type">Touch 1 — Initial Outreach</div>
+        <div class="email-subject">Subject: [Company] + Bay Area office market</div>
+      </div>
+      <div class="email-body">Hi [Name],
+
+I'm on the Moran Team at CBRE — we're one of the largest tenant rep teams in California, and I focus exclusively on representing companies like [Company] on the tenant side of Bay Area real estate.
+
+I've been following [Company]'s growth [mention specific: funding/headcount/expansion] and wanted to reach out. The Bay Area market is moving fast — particularly in [their submarket] — and companies that start the conversation early are walking away with dramatically better terms right now.
+
+Would a 20-minute market briefing be useful? No obligation — I'll pull current comps and show you what comparable companies are paying and getting in concessions.
+
+[Your Name]
+CBRE | Moran Team</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-type">Touch 3 — Follow-Up with Value Add</div>
+        <div class="email-subject">Subject: Bay Area office market snapshot — [Quarter]</div>
+      </div>
+      <div class="email-body">Hi [Name],
+
+Tried you last week — dropping you a quick note instead.
+
+A few things I'm seeing in the market right now that are relevant to companies in your position:
+
+• SF Q1 2026 leasing up 43% YoY — best in 6 years, driven by AI and tech
+• Free rent packages of 6–12 months still available on Class A direct deals
+• Prime space is filling fast — flight-to-quality is real and the gap is widening
+
+The window for tenants to negotiate from a position of strength is narrowing. Happy to walk through what this means specifically for [Company] if 20 minutes works.
+
+[Your Name]
+CBRE | Moran Team | [Phone]</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-type">Touch 5 — The "Breakup" Email</div>
+        <div class="email-subject">Subject: Closing the loop</div>
+      </div>
+      <div class="email-body">Hi [Name],
+
+I've reached out a couple times and haven't heard back — I'll assume the timing isn't right.
+
+I'll check back in a few months, but if anything changes on your real estate front before then — a lease expiration creeping up, a headcount surprise, or just wanting to know what your options look like — I'm here.
+
+[Company] has my number.
+
+[Your Name]
+CBRE | Moran Team</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-type">Post-Meeting Follow-Up</div>
+        <div class="email-subject">Subject: Great connecting — next steps</div>
+      </div>
+      <div class="email-body">Hi [Name],
+
+Really enjoyed the conversation today. A few things I'll get moving on:
+
+1. Pulling current availabilities in [submarket] that fit your [X–Y SF] requirement
+2. Running a rough cost comparison between renewing in place vs. relocating
+3. Building out a brief timeline of what the process looks like from here to signed lease
+
+I'll have a first cut to you by [specific day]. In the meantime, the main thing worth knowing is that the earlier we start, the more options we preserve — so let's keep the momentum going.
+
+Talk soon,
+[Your Name]
+CBRE | Moran Team | [Phone]</div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-type">Trigger — Post Funding Round</div>
+        <div class="email-subject">Subject: Congrats on the [Series X] — quick question</div>
+      </div>
+      <div class="email-body">Hi [Name],
+
+Congrats on the [funding round] — great news for the team.
+
+One thing that typically follows a raise is a real estate conversation: more headcount, different space needs, or just wanting to know your options before someone else makes the decision for you.
+
+I'm on the Moran Team at CBRE, exclusively on the tenant side. I'd love to spend 20 minutes walking you through what the market looks like for a company at your stage and size. No obligation — just good intel.
+
+Worth a call this week?
+
+[Your Name]
+CBRE | Moran Team</div>
+    </div>
+  </section>
+
+  <!-- ===================== CADENCE ===================== -->
+  <section id="cadence" class="section">
+    <div class="section-eyebrow">Cold Outreach</div>
+    <h2 class="section-title">28-Day Outreach Cadence</h2>
+    <p class="section-subtitle">This is the system. Discipline here is the difference between a full pipeline and an empty one. 12 touches across 28 days before recycling a lead. Never go dark. Never give up after 2 attempts.</p>
+
+    <div class="info-box">
+      <div class="info-title">The Core Principle</div>
+      <p>Most brokers give up after 2–3 attempts. Most B2B buyers need 7–12 touchpoints before they respond. If you follow this cadence, you will be in the top 5% of outreach quality in this industry — and it will show in your pipeline.</p>
+    </div>
+
+    <div class="cadence-timeline">
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-email">E</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 1</div>
+          <div class="c-action">Email #1 — Initial Outreach</div>
+          <div class="c-note">Personalized intro email. Reference a trigger event (funding, job postings, lease expiry). Include one market insight. One clear ask: 20-minute call.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-call">C</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 2</div>
+          <div class="c-action">Call #1 — Cold Call + Voicemail</div>
+          <div class="c-note">Same day or next day after email. Leave voicemail referencing your email ("I just sent you something I think you'll find relevant..."). 20 seconds max.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-linkedin">L</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 3</div>
+          <div class="c-action">LinkedIn Connection Request</div>
+          <div class="c-note">No message — just a connection request with your real headshot and proper title. Increases name recognition and future open rates significantly.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-email">E</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 7</div>
+          <div class="c-action">Email #2 — Value Add</div>
+          <div class="c-note">Do not follow up on your last email. Send fresh value: market stat, relevant deal comp, or a brief insight about their submarket. Short. No ask until the end.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-call">C</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 9</div>
+          <div class="c-action">Call #2</div>
+          <div class="c-note">Reference your email from Day 7. Try to get a live conversation. If voicemail: "I sent you the [submarket] market data earlier this week — happy to walk you through what it means for your lease." No voicemail if you already left one this cycle.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-email">E</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 14</div>
+          <div class="c-action">Email #3 — Social Proof / Case Study</div>
+          <div class="c-note">Reference a relevant deal you closed: "[Similar company] was in a situation like yours. We helped them negotiate [X months free rent / $Y TI] before the market tightened. Happy to share the story." Keep to 5 lines.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-call">C</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 17</div>
+          <div class="c-action">Call #3 — Different Time of Day</div>
+          <div class="c-note">Try early morning (7:45–8:30 AM) or late afternoon (4:30–5:30 PM). Decision-makers often pick up when gatekeepers are offline. Reference specific timing urgency if relevant.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-linkedin">L</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 20</div>
+          <div class="c-action">LinkedIn Message (if connected)</div>
+          <div class="c-note">One brief message: "Hey [Name] — dropped you a couple notes on your real estate situation. Happy to send over the market snapshot if useful. Just reply here." Conversational. Not salesy.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-email">E</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 23</div>
+          <div class="c-action">Email #4 — Urgency / Timing</div>
+          <div class="c-note">Market-based urgency: "Prime availabilities in [submarket] have dropped 15% since Q3. Wanted to flag this before it gets harder to find options that fit your size range." Real urgency, not manufactured pressure.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-call">C</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 25</div>
+          <div class="c-action">Call #4 — Last Live Attempt</div>
+          <div class="c-note">Your final live call this cycle. If you get voicemail, leave one if you haven't in 2 weeks. Make it specific: "I have [a specific opportunity / data point] I think is worth 5 minutes."</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-email">E</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 28</div>
+          <div class="c-action">Email #5 — The Breakup</div>
+          <div class="c-note">The breakup email gets the highest response rate of the entire sequence. Keep it gracious: "Closing the loop — will check back in a few months unless something changes on your end." Then recycle to a 90-day nurture sequence.</div>
+        </div>
+      </div>
+
+      <div class="cadence-step">
+        <div class="cadence-dot dot-recycle">↺</div>
+        <div class="cadence-content">
+          <div class="c-day">Day 90+</div>
+          <div class="c-action">Re-Entry — Quarterly Nurture</div>
+          <div class="c-note">Add to quarterly market update email list. Re-trigger full cadence if a new event fires (funding, hiring surge, submarket news). Never delete a lead — just re-classify and stay patient.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== DISCOVERY ===================== -->
+  <section id="discovery" class="section">
+    <div class="section-eyebrow">Discovery & Pitch</div>
+    <h2 class="section-title">Discovery Questions</h2>
+    <p class="section-subtitle">The broker who asks the best questions wins. Your goal in every discovery conversation is to uncover pain, timeline, and decision-making process. You're not pitching yet — you're diagnosing. Listen more than you talk.</p>
+
+    <div class="gold-box">
+      <div class="gold-title">Discovery Framework: PAIN → IMPACT → TIMELINE → PROCESS</div>
+      <ul>
+        <li><strong>Pain:</strong> What's wrong with their current situation? What are they worried about?</li>
+        <li><strong>Impact:</strong> What's the business impact of that problem? How much is it costing them?</li>
+        <li><strong>Timeline:</strong> When do they need to act? What happens if they don't?</li>
+        <li><strong>Process:</strong> Who makes the decision? What does the approval process look like?</li>
+      </ul>
+    </div>
+
+    <h3>Opener Questions</h3>
+    <div class="q-list">
+      <div class="q-item">
+        <div class="q-icon">Q</div>
+        <div>
+          <div class="q-text">"Tell me about your current space situation — where are you today and how long have you been there?"</div>
+          <div class="q-why">Gets them talking. Surfaces basic facts and tone around how they feel about their space.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">Q</div>
+        <div>
+          <div class="q-text">"What does your current lease look like in terms of timing — when does it expire and do you have any renewal options?"</div>
+          <div class="q-why">Critical intelligence. This tells you urgency level immediately.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">Q</div>
+        <div>
+          <div class="q-text">"How well does your current space support where the business is going? Is it sized right, in the right location?"</div>
+          <div class="q-why">Opens the door to pain without being direct about it. Most prospects will surface issues here.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Pain Questions</h3>
+    <div class="q-list">
+      <div class="q-item">
+        <div class="q-icon">P</div>
+        <div>
+          <div class="q-text">"Are there things about your current space that you'd change if you could?"</div>
+          <div class="q-why">The gentlest form of pain surfacing. Almost everyone has something.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">P</div>
+        <div>
+          <div class="q-text">"What's been the biggest friction point with your space over the last year — for your team, for recruiting, for operations?"</div>
+          <div class="q-why">Hits three pain categories: culture/retention, talent, and operations.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">P</div>
+        <div>
+          <div class="q-text">"Have you had trouble attracting talent to your current location or building?"</div>
+          <div class="q-why">Huge pain point for tech and life science companies. Location and quality of space affects recruiting.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">P</div>
+        <div>
+          <div class="q-text">"If you renewed your lease today and didn't change anything, what would you be giving up?"</div>
+          <div class="q-why">Forces them to articulate the cost of inaction.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">P</div>
+        <div>
+          <div class="q-text">"How do you feel about the rate you're paying per foot right now — do you know how that compares to the market?"</div>
+          <div class="q-why">Often prospects have no idea they're overpaying. This opens the ROI conversation.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Growth & Future State Questions</h3>
+    <div class="q-list">
+      <div class="q-item">
+        <div class="q-icon">G</div>
+        <div>
+          <div class="q-text">"Where do you see headcount in 12 and 24 months? Have you modeled out the space implications?"</div>
+          <div class="q-why">Connects real estate directly to their business plan. CFOs and COOs love this question.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">G</div>
+        <div>
+          <div class="q-text">"Is there a scenario where you'd want to expand into adjacent space — or would you prefer to have the optionality to shrink if needed?"</div>
+          <div class="q-why">Reveals risk tolerance and opens the conversation about options and rights in the lease.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">G</div>
+        <div>
+          <div class="q-text">"Are you thinking single HQ, or are you considering a multi-location Bay Area strategy with hub and spoke?"</div>
+          <div class="q-why">Surfaces portfolio complexity that broadens the scope of your engagement.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Process & Decision-Making Questions</h3>
+    <div class="q-list">
+      <div class="q-item">
+        <div class="q-icon">D</div>
+        <div>
+          <div class="q-text">"Who else is involved in making a decision like this — is it you, the CFO, the board?"</div>
+          <div class="q-why">Maps the buying committee. You need to know who the real decision-maker is.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">D</div>
+        <div>
+          <div class="q-text">"Have you worked with a tenant rep broker before? What did that experience look like?"</div>
+          <div class="q-why">Tells you their familiarity level and any baggage from past relationships.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">D</div>
+        <div>
+          <div class="q-text">"Is there a timing forcing function on your end — a lease event, a fundraise, a board mandate?"</div>
+          <div class="q-why">Urgency is your friend. Uncover it. Real urgency accelerates everything.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Life Science-Specific Questions</h3>
+    <div class="q-list">
+      <div class="q-item">
+        <div class="q-icon">L</div>
+        <div>
+          <div class="q-text">"What are your BSL requirements, and does your current space accommodate your full program?"</div>
+          <div class="q-why">Biosafety levels are non-negotiable for many life science tenants. Understanding this scopes the search.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">L</div>
+        <div>
+          <div class="q-text">"What's your wet/dry lab ratio today, and do you expect that to shift?"</div>
+          <div class="q-why">Directly impacts what buildings are viable. Shows you understand the business.</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-icon">L</div>
+        <div>
+          <div class="q-text">"Have you modeled out what a vanilla shell vs. a fully fitted lab would cost to build out in today's construction environment?"</div>
+          <div class="q-why">Positions you as an expert. Opens the TI conversation naturally.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PAIN MAP ===================== -->
+  <section id="pain" class="section">
+    <div class="section-eyebrow">Discovery & Pitch</div>
+    <h2 class="section-title">Pain → Value Prop Map</h2>
+    <p class="section-subtitle">When you hear a specific pain in discovery, this is the value prop you deploy. Match their words to your answer. Every problem has a counter.</p>
+
+    <div class="objection-card">
+      <div class="objection-header" style="background: #FFF3F0; border-left-color: #B84A2E;">
+        <div class="obj-label">Pain Heard</div>
+        <div class="obj-text">"We're running out of space — we've grown faster than expected."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"That's the most common thing we're hearing from companies at your stage right now. The good news is there's still real leverage in the market, but it's moving. We'd want to look at three things simultaneously: whether you can expand in place (right of first offer is worth its weight if you don't have it), whether there are sublease options adjacent to you that aren't publicly listed yet, and what a direct deal looks like for the size you'll need in 18 months. The worst outcome is getting caught without options when you need them most. Let's start now while you have time."</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header" style="background: #FFF3F0; border-left-color: #B84A2E;">
+        <div class="obj-label">Pain Heard</div>
+        <div class="obj-text">"Our lease is up in 18 months and we're not sure if we want to renew or move."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"That ambiguity is actually leverage — and 18 months is the perfect amount of time to use it well. Here's what I always recommend: start the market survey now, even if you think you're staying. The moment your landlord sees you're serious about alternatives, the renewal conversation changes completely. We've had clients go into renewal talks committed to staying and walk out with 6 months free rent and a $100/SF TI they never expected — simply because the landlord feared competition. Don't negotiate a renewal without a real alternative on the table."</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header" style="background: #FFF3F0; border-left-color: #B84A2E;">
+        <div class="obj-label">Pain Heard</div>
+        <div class="obj-text">"Our space is fine but we're paying too much and the lease is above market."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"That's actually one of the most fixable situations in today's market. We're seeing landlords agree to mid-lease restructures — particularly where there's 2+ years left and they want the credit certainty. We go to the landlord with market comps showing what comparable tenants are paying, propose a blended rate with a term extension, and in exchange they reset your rent to market or below. It costs you nothing to explore. And if they don't play ball, at least you know — and you have a clean record of trying when renewal time comes."</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header" style="background: #FFF3F0; border-left-color: #B84A2E;">
+        <div class="obj-label">Pain Heard</div>
+        <div class="obj-text">"We need to attract better talent — the office isn't helping us recruit."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"Space is a recruiting tool. The data is unambiguous — especially in tech and life science, where the best candidates have choices. What we find is that the flight to quality is very real right now. Trophy buildings and Class A in premium locations have waiting lists, but Class A and Class B in the right submarkets have both availability and landlord flexibility. The question isn't just rent per foot — it's what is this space worth per employee in terms of attraction, retention, and productivity. We can model that out for you. The ROI on a better office is often bigger than the rent delta."</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header" style="background: #FFF3F0; border-left-color: #B84A2E;">
+        <div class="obj-label">Pain Heard</div>
+        <div class="obj-text">"We're not sure how much space we need — hybrid work has made headcount planning really hard."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"You're in good company — this is the #1 issue for companies right now and it's exactly why flexibility provisions matter so much. What we negotiate in these situations is built-in optionality: contraction rights that let you give back space after year 2 or 3, expansion options if you grow faster than expected, and lease terms with early termination provisions if the business pivots. The solution isn't to wait until you have perfect visibility — it's to structure the deal so that uncertainty doesn't cost you. That's exactly what we know how to do."</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header" style="background: #FFF3F0; border-left-color: #B84A2E;">
+        <div class="obj-label">Pain Heard</div>
+        <div class="obj-text">"We have subleased space we can't fill and it's a drag on our P&L."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"This is actually something we handle directly. Between the CBRE platform — which touches every major tenant requirement in the Bay Area — and our network of companies actively looking for short-term and plug-and-play solutions, we can position your sublease to the right audience fast. Beyond just finding a subtenant, we also look at whether the landlord would be willing to buy back the space, which eliminates the liability entirely. And while we're at it, we can look at restructuring your direct lease so the whole situation costs you less. There are usually 2–3 angles worth exploring simultaneously."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OBJECTIONS ===================== -->
+  <section id="objections" class="section">
+    <div class="section-eyebrow">Discovery & Pitch</div>
+    <h2 class="section-title">Objection Handling</h2>
+    <p class="section-subtitle">An objection is not a rejection — it's a question in disguise. The best brokers treat every objection as an opportunity to demonstrate expertise. Never argue. Acknowledge, then redirect.</p>
+
+    <div class="objection-card">
+      <div class="objection-header">
+        <div class="obj-label">Objection</div>
+        <div class="obj-text">"We already have a broker / we're working with someone."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"Totally respect that — how long have you been working together, and are they local Bay Area? [Listen.] Good to know. I'm not here to displace anyone — I just want to make sure you have the strongest team possible when you're making this decision. If you're happy with your coverage, great. But if you ever want a second opinion on the market data or a fresh set of eyes on a deal structure, that's exactly what I'd offer. No strings attached. Is there a deal active right now, or is this more future-state?"</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header">
+        <div class="obj-label">Objection</div>
+        <div class="obj-text">"We handle real estate directly — no brokers."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"Completely understand — a lot of the companies we work with have tried that approach. The thing worth knowing is that when you go direct, the landlord's broker keeps the full commission. So the question isn't whether you pay for representation — you do either way. The question is whether someone's advocating for you or for the landlord. We're free to you. And we typically deliver 15–25% better lease economics on rent, TI, and concessions than direct deals, which on a 5-year lease at your size is often 7 figures. Hard to justify going without us once you see the math."</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header">
+        <div class="obj-label">Objection</div>
+        <div class="obj-text">"Now isn't a great time — we're focused on other priorities."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"Totally fair. When is your lease up? [Get the date.] Here's the thing — the one thing I'd hate to see is your lease expire or roll over without you knowing what leverage you had available. The market is moving. The deals that are getting done today won't look the same in 12 months. I'm not asking for a big time commitment — just 20 minutes to give you a market snapshot. You can decide if it's worth more of your attention from there. Does [specific date] work?"</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header">
+        <div class="obj-label">Objection</div>
+        <div class="obj-text">"CBRE is a big firm — I want a boutique that'll give us more attention."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"That concern makes complete sense and I hear it often. The difference between us and a boutique is that with us you get the institutional resources — market data, research, project management, legal support — and the senior attention. On the Moran Team, you'll deal with me and [senior partner] directly on your transaction. You're not getting passed to a junior analyst. The boutique comparison breaks down when you're in a negotiation and you need the landlord to take you seriously. Our deal volume commands respect in this market that boutiques simply can't match."</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header">
+        <div class="obj-label">Objection</div>
+        <div class="obj-text">"The market is still soft — we can wait."</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"The data actually doesn't support waiting anymore — at least not in the submarkets where quality companies want to be. Prime vacancy is at 14.5%, compressing fast. In Q1 2026, San Francisco leasing was up 43% year-over-year — the best number since 2019. The tenants locking in deals right now are capturing free rent and TI packages that will disappear as the recovery accelerates. The window to negotiate from strength exists today. It may not in 18 months. I can show you exactly where the market stands — takes 20 minutes. Want to see the data?"</p>
+      </div>
+    </div>
+
+    <div class="objection-card">
+      <div class="objection-header">
+        <div class="obj-label">Objection</div>
+        <div class="obj-text">"Why should we pick you over [competitor broker]?"</div>
+      </div>
+      <div class="objection-response">
+        <div class="resp-label">Your Response</div>
+        <p>"Honest answer: the broker matters as much as the firm. What you're getting with me is [your specific deal record / market focus / industry specialization]. On top of that, you're on the CBRE platform — which means the most comprehensive market data in the industry, landlord relationships that translate directly into deal quality, and a team behind me that covers every aspect of a real estate transaction. I'd rather prove it to you on one deal than make promises. Give me a chance to run a market survey for you — the quality of what we put together will speak for itself."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEAL CYCLE ===================== -->
+  <section id="deal-cycle" class="section">
+    <div class="section-eyebrow">Deal Execution</div>
+    <h2 class="section-title">Deal Cycle Stages</h2>
+    <p class="section-subtitle">Click each stage to see exactly what needs to happen, who does what, and how you move the deal forward.</p>
+
+    <div class="pipeline">
+      <div class="stage-pill selected" onclick="showStage(0, this)"><div class="stage-num">01</div><div class="stage-name">Lead</div></div>
+      <div class="stage-pill" onclick="showStage(1, this)"><div class="stage-num">02</div><div class="stage-name">Contacted</div></div>
+      <div class="stage-pill" onclick="showStage(2, this)"><div class="stage-num">03</div><div class="stage-name">Discovery</div></div>
+      <div class="stage-pill" onclick="showStage(3, this)"><div class="stage-num">04</div><div class="stage-name">Proposal</div></div>
+      <div class="stage-pill" onclick="showStage(4, this)"><div class="stage-num">05</div><div class="stage-name">Touring</div></div>
+      <div class="stage-pill" onclick="showStage(5, this)"><div class="stage-num">06</div><div class="stage-name">Negotiating</div></div>
+      <div class="stage-pill" onclick="showStage(6, this)"><div class="stage-num">07</div><div class="stage-name">Signed</div></div>
+    </div>
+
+    <div id="stage-0" class="stage-detail active">
+      <div class="stage-detail-title">Stage 1: Lead</div>
+      <div class="stage-detail-goal">Goal: Identify, qualify, and prioritize</div>
+      <div class="two-col">
+        <div>
+          <h4>Lead Sources</h4>
+          <ul class="plain-list">
+            <li>CoStar — lease expiration data, 12–24 month horizon</li>
+            <li>Crunchbase / LinkedIn — funding rounds, headcount growth</li>
+            <li>Company job boards — hiring surge = space need</li>
+            <li>LinkedIn Sales Navigator — title-based prospecting (CFO, COO, VP Ops, Office Manager, Head of People)</li>
+            <li>Referrals — always ask existing clients for 2 names</li>
+            <li>CBRE deal flow — companies you've toured other buildings with</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Qualification Criteria</h4>
+          <ul class="plain-list">
+            <li>Lease expiration within 24 months: HOT lead</li>
+            <li>Headcount growth 20%+ in 12 months: WARM</li>
+            <li>Funding round in last 90 days: HOT</li>
+            <li>Sublease space listed: WARM (in distress)</li>
+            <li>No expiration data / stable: COLD (nurture)</li>
+          </ul>
+          <h4>CRM Actions</h4>
+          <ul class="checklist">
+            <li>Log company, contact, source, and trigger event</li>
+            <li>Set follow-up reminder for 28-day cadence start</li>
+            <li>Tag by industry and submarket</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-1" class="stage-detail">
+      <div class="stage-detail-title">Stage 2: Contacted</div>
+      <div class="stage-detail-goal">Goal: Get a live conversation</div>
+      <div class="two-col">
+        <div>
+          <h4>Your Actions</h4>
+          <ul class="checklist">
+            <li>Initiate 28-day outreach cadence (email + calls + LinkedIn)</li>
+            <li>Research the company thoroughly before first contact</li>
+            <li>Personalize every touchpoint — generic gets deleted</li>
+            <li>Vary channels and timing — try early AM and late PM</li>
+            <li>Pair every call with a same-day email</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Success Criteria to Advance</h4>
+          <ul class="plain-list">
+            <li>Live conversation established (phone or in-person)</li>
+            <li>Decision-maker identified and engaged</li>
+            <li>Interest level confirmed (not just polite)</li>
+            <li>Discovery meeting scheduled</li>
+          </ul>
+          <h4>If Stuck</h4>
+          <ul class="plain-list">
+            <li>Try a different contact at the company (EA, Office Mgr)</li>
+            <li>Use a referral introduction if possible</li>
+            <li>Move to quarterly nurture after full 28-day cadence with no response</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-2" class="stage-detail">
+      <div class="stage-detail-title">Stage 3: Discovery</div>
+      <div class="stage-detail-goal">Goal: Understand their situation, uncover pain, and establish yourself as the expert</div>
+      <div class="two-col">
+        <div>
+          <h4>Discovery Meeting Agenda (30–45 min)</h4>
+          <ul class="plain-list">
+            <li>Current space overview (size, location, rent, expiration)</li>
+            <li>Business trajectory — headcount, growth plans</li>
+            <li>Pain points with current situation</li>
+            <li>Decision-making process and key stakeholders</li>
+            <li>Timeline and urgency drivers</li>
+            <li>Budget parameters (if they'll share)</li>
+            <li>Previous brokerage experience</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What You Deliver in This Meeting</h4>
+          <ul class="plain-list">
+            <li>High-level Bay Area market briefing (5 slides max)</li>
+            <li>Submarket-specific data relevant to them</li>
+            <li>Your team's credentials and relevant deal examples</li>
+            <li>A clear recommendation on next step (market survey)</li>
+          </ul>
+          <h4>Advance Criteria</h4>
+          <ul class="checklist">
+            <li>Exclusive or exclusive-track engagement established</li>
+            <li>Requirement defined (size, submarket, timeline)</li>
+            <li>Decision-maker aligned and bought in</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-3" class="stage-detail">
+      <div class="stage-detail-title">Stage 4: Proposal / Market Survey</div>
+      <div class="stage-detail-goal">Goal: Present options and create competitive pressure among landlords</div>
+      <div class="two-col">
+        <div>
+          <h4>Your Actions</h4>
+          <ul class="checklist">
+            <li>Build comprehensive market survey (8–15 options)</li>
+            <li>Include direct, sublease, and renewal-as-alternative</li>
+            <li>Pull full building specs, landlord profiles, and concession history</li>
+            <li>Run financial analysis: NPC comparison across options</li>
+            <li>Present survey with recommendation — don't just list options</li>
+            <li>Identify top 3–5 for touring</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Presentation Best Practices</h4>
+          <ul class="plain-list">
+            <li>Always lead with your recommendation — don't make them read 15 comps without guidance</li>
+            <li>Build a compelling renewal alternative — even if they want to stay, leverage requires options</li>
+            <li>Include a "market timing" section — why now vs. waiting</li>
+            <li>Price at NPC (net present cost), not just face rent</li>
+            <li>Know your "story" for each building before presenting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-4" class="stage-detail">
+      <div class="stage-detail-title">Stage 5: Touring</div>
+      <div class="stage-detail-goal">Goal: Narrow to finalist options and generate competitive tension</div>
+      <div class="two-col">
+        <div>
+          <h4>Tour Management</h4>
+          <ul class="checklist">
+            <li>Set the agenda in advance — no surprise pivots on tour day</li>
+            <li>Pre-brief client on each building: strengths, weaknesses, landlord situation</li>
+            <li>Coordinate a tight tour schedule — 3–4 in a day maximum</li>
+            <li>Take notes on client reactions in real-time</li>
+            <li>Ask debriefing questions after each tour: "What did you like? What concerned you?"</li>
+            <li>Follow up same day with tour recap and your read</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Creating Competitive Tension</h4>
+          <ul class="plain-list">
+            <li>Signal to top 2–3 landlords that you're running a competitive process</li>
+            <li>Never let landlords think they're the only option — even if they are</li>
+            <li>Use timing urgency authentically: "My client is making a decision in the next 30 days"</li>
+            <li>Issue RFPs to all finalists simultaneously — not sequentially</li>
+          </ul>
+          <h4>Advance Criteria</h4>
+          <ul class="checklist">
+            <li>2–3 finalist spaces identified</li>
+            <li>RFPs issued to shortlist</li>
+            <li>Client decision timeline confirmed</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-5" class="stage-detail">
+      <div class="stage-detail-title">Stage 6: Negotiating</div>
+      <div class="stage-detail-goal">Goal: Maximize concessions across all economic and legal terms</div>
+      <div class="two-col">
+        <div>
+          <h4>LOI Negotiation Priorities</h4>
+          <ul class="plain-list">
+            <li><strong>Base rent:</strong> Benchmark against real comps, not asking rent</li>
+            <li><strong>Free rent:</strong> Target 1 month/year of lease term. Push hard.</li>
+            <li><strong>TI allowance:</strong> Get above-market TI. Know construction costs cold.</li>
+            <li><strong>Term:</strong> Shorter term in uncertain market, longer if locking in low rent</li>
+            <li><strong>Renewal options:</strong> Fair market value with cap, or fixed rate options</li>
+            <li><strong>Expansion ROFO/ROFR:</strong> Right to adjacent space as you grow</li>
+            <li><strong>Termination option:</strong> Mid-lease termination with defined penalty</li>
+            <li><strong>Contraction right:</strong> Ability to give back % of space</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Lease Negotiation (Post-LOI)</h4>
+          <ul class="checklist">
+            <li>Keep competition alive through lease negotiations — don't stand down too early</li>
+            <li>Negotiate NNN caps (3–5% annual cap on CAM increases)</li>
+            <li>Negotiate audit rights on landlord's operating expense statements</li>
+            <li>Negotiate assignment/subletting flexibility (key for startups)</li>
+            <li>Lock down TI disbursement timing and process</li>
+            <li>Review relocation and landlord's right to relocate clauses</li>
+            <li>Confirm SNDA and ATTORN agreements with lenders</li>
+          </ul>
+          <h4>Coordinate with Legal</h4>
+          <ul class="plain-list">
+            <li>Brief tenant's attorney on key negotiated business terms before they review</li>
+            <li>Flag non-standard or punitive clauses proactively</li>
+            <li>Stay in the loop on every round — don't disappear post-LOI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-6" class="stage-detail">
+      <div class="stage-detail-title">Stage 7: Signed</div>
+      <div class="stage-detail-goal">Goal: Deliver on commitments and deepen the relationship</div>
+      <div class="two-col">
+        <div>
+          <h4>Post-Signing Actions</h4>
+          <ul class="checklist">
+            <li>Send congratulations and document summary to client</li>
+            <li>Introduce project management / construction resources if needed</li>
+            <li>Monitor TI disbursement milestones with client</li>
+            <li>Set calendar reminders for: option exercise dates, renewal windows, expansion option expiry</li>
+            <li>Schedule 6-month check-in post-move-in</li>
+            <li>Request 2 referrals — "Who else should I know who might be going through this?"</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Long-Term Account Management</h4>
+          <ul class="plain-list">
+            <li>Proactive annual real estate review (market conditions + their situation)</li>
+            <li>Alert them to sublease opportunities adjacent to their space</li>
+            <li>Flag market movements that affect their renewal strategy early</li>
+            <li>Stay connected on the business — know their news before they call you</li>
+            <li>Be their advisor, not just their transaction broker</li>
+          </ul>
+          <h4>Churn Prevention</h4>
+          <ul class="plain-list">
+            <li>The #1 reason clients switch brokers: feeling forgotten between deals</li>
+            <li>Touch every client at minimum quarterly, more often for lease events</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEGOTIATION ===================== -->
+  <section id="negotiation" class="section">
+    <div class="section-eyebrow">Deal Execution</div>
+    <h2 class="section-title">Negotiation Playbook</h2>
+    <p class="section-subtitle">The lease negotiation is where we earn our commission. Know every lever, every concession, and every landlord pressure point. This is where the Moran Team's dual-sided knowledge is the unfair advantage.</p>
+
+    <h3>The Concession Hierarchy — Priority Order</h3>
+    <div class="vp-grid">
+      <div class="vp-card">
+        <div class="vp-number">Priority 1</div>
+        <div class="vp-headline">Tenant Improvement Allowance</div>
+        <p class="vp-body">The single highest-value concession. TI directly funds your buildout and reduces capital expenditure. In today's market, we're targeting $80–$150+/SF for Class A office depending on the build. Life science can be $200–$400+/SF. Always push here first. A $10/SF improvement in TI on 10,000 SF = $100,000 in your pocket.</p>
+        <p class="vp-proof">TACTIC: Know construction costs cold. Show landlord exactly what it takes to make the space work — they can't lowball you if you have a real number.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">Priority 2</div>
+        <div class="vp-headline">Free Rent</div>
+        <p class="vp-body">Currently negotiating 6–12 months on direct deals in SF, Peninsula, and South Bay. One month per year of lease term is a solid benchmark. Free rent is economically equivalent to a rent reduction but landlords grant it more willingly because it doesn't show up in comps. Always push for both free rent and TI — these are independent levers.</p>
+        <p class="vp-proof">TACTIC: Structure free rent at the front of the lease (construction period + ramp-up), not at the back. Cash flow in year 1 matters most.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">Priority 3</div>
+        <div class="vp-headline">Base Rent</div>
+        <p class="vp-body">Always negotiate off market comps, not off asking rent. Asking rent is a fiction. What matters is what comparable companies in comparable buildings signed for in the last 6 months. CBRE's proprietary comp data is our unfair advantage here. The spread between asking and effective rent can be 15–25% in today's market.</p>
+        <p class="vp-proof">TACTIC: Run an effective rent analysis (base rent minus TI amortization minus free rent value) to show the true economic comparison across options.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">Priority 4</div>
+        <div class="vp-headline">Operating Expense Caps</div>
+        <p class="vp-body">On NNN leases, uncapped operating expense escalations can be devastating over a 5–10 year term. We negotiate annual caps of 3–5% on controllable expenses, audit rights, and exclusions for capital improvements that should be landlord's obligation.</p>
+        <p class="vp-proof">TACTIC: Pull historical OpEx for the building from prior tenant or public records. If costs have been escalating, quantify the exposure — then negotiate the cap hard.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">Priority 5</div>
+        <div class="vp-headline">Renewal & Expansion Options</div>
+        <p class="vp-body">Always negotiate: (1) Right to renew at a capped or fixed rate, (2) ROFO on adjacent suites that become available, (3) Right to expand at predetermined pricing if growth accelerates. These options have enormous asymmetric value — you only use them if they benefit you.</p>
+        <p class="vp-proof">TACTIC: In a recovering market, lock in your renewal options at favorable terms now. In 3–4 years, you'll be very glad you did.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-number">Priority 6</div>
+        <div class="vp-headline">Termination & Contraction Rights</div>
+        <p class="vp-body">Negotiate a termination option (typically exercisable after year 3–4 with 12 months notice and a defined penalty — usually unamortized TI + a few months rent). This is your insurance policy against business changes. For startups especially, this is non-negotiable.</p>
+        <p class="vp-proof">TACTIC: Frame it to the landlord as a credit quality issue — "We want to sign a longer term, but only if we have the optionality to right-size if the business changes. Help us get comfortable."</p>
+      </div>
+    </div>
+
+    <h3>Landlord Intelligence — Know Their Pressure Points</h3>
+    <div class="two-col">
+      <div class="info-box">
+        <div class="info-title">Signs of Landlord Pressure (= Tenant Leverage)</div>
+        <p>• Building loan covenant / maturity coming due<br>• High vacancy in building (25%+)<br>• Long-term vacancy in specific suite<br>• Recent large tenant departure or downsizing<br>• Landlord recently acquired at high basis — needs cash flow<br>• Competing buildings offering aggressive concessions nearby</p>
+      </div>
+      <div class="info-box">
+        <div class="info-title">Signs of Landlord Strength (= Less Leverage)</div>
+        <p>• Trophy asset, nearly full<br>• Multiple competing RFPs on same space<br>• No loan maturity pressure<br>• Strong institutional ownership<br>• Recent significant deal at or above asking</p>
+      </div>
+    </div>
+
+    <h3>The Dual-Representation Advantage</h3>
+    <p>Because the Moran Team represents major landlords as well as tenants, we know which buildings are under financial pressure, which landlords are motivated vs. patient, and where the deals are getting done vs. where they're getting stuck. Use this intelligence on every tenant deal — it's an unfair advantage that pure tenant-rep firms will never have.</p>
+  </section>
+
+  <!-- ===================== CLIENT LIFECYCLE ===================== -->
+  <section id="lifecycle" class="section">
+    <div class="section-eyebrow">Account Management</div>
+    <h2 class="section-title">Client Lifecycle & Retention</h2>
+    <p class="section-subtitle">Closing a deal is the beginning of the relationship, not the end. The brokers who build generational client relationships — and generate referrals — are the ones who stay in touch, stay relevant, and anticipate needs before they're voiced.</p>
+
+    <h3>The Annual Client Review</h3>
+    <div class="script-block">
+      <div class="script-label">Annual Review Call / Meeting (15–30 minutes)</div>
+      <p>"Hey [Name], I want to set aside 20 minutes just to check in on your real estate situation — not because anything's urgent, but because the market has moved and I want to make sure you have the right picture heading into the year.</p>
+      <p>A few things I want to cover: (1) How your space is working for the business right now, (2) Where your key lease dates are and what decisions you'll want to be making, (3) What the market looks like in your submarket — because it's changed since your last deal, and (4) Whether there are any proactive moves that would benefit you.</p>
+      <p>Even if the answer is 'nothing to do right now, we're good,' I'd rather us both know that clearly than have a situation sneak up on us."</p>
+    </div>
+
+    <h3>Client Touch Calendar</h3>
+    <div class="three-col">
+      <div class="vp-card" style="border-left-color: var(--blue);">
+        <div class="vp-headline">Monthly</div>
+        <p class="vp-body">Send relevant market news, deal intel, or submarket update. 2–3 lines max. Keep it useful. If there's nothing of value, skip this month — don't send noise.</p>
+      </div>
+      <div class="vp-card" style="border-left-color: var(--green);">
+        <div class="vp-headline">Quarterly</div>
+        <p class="vp-body">Brief check-in call or email. "Anything changed on your end? Wanted to flag [specific market development] that I thought was relevant to your situation."</p>
+      </div>
+      <div class="vp-card" style="border-left-color: var(--gold);">
+        <div class="vp-headline">Annually</div>
+        <p class="vp-body">Full strategic review. Pull their lease dates, run market comps, prepare a brief state-of-the-market for their submarket. Deliver it in person or on video. This is what separates an advisor from a vendor.</p>
+      </div>
+    </div>
+
+    <h3>Referral Generation</h3>
+    <div class="gold-box">
+      <div class="gold-title">The Ask — When and How to Request Referrals</div>
+      <ul>
+        <li><strong>Best time to ask:</strong> Immediately post-signing, when they're most satisfied. Also at move-in, when the space looks great.</li>
+        <li><strong>The language:</strong> "Who else in your network — investors, other founders, companies in your building — should I know? I'd love a warm intro if there's anyone who might benefit from what we do."</li>
+        <li><strong>Make it specific:</strong> "Do you know anyone who's raising money and will be thinking about space? Anyone whose lease is coming up? Anyone who's unhappy with their current broker?"</li>
+        <li><strong>Always follow up on referrals fast:</strong> A warm intro has a 48-hour half-life. Call the same day.</li>
+      </ul>
+    </div>
+
+    <h3>Churn Prevention Red Flags</h3>
+    <ul class="checklist">
+      <li>They haven't heard from you in 90+ days</li>
+      <li>A competitor broker has been in touch with them (happens constantly)</li>
+      <li>Key contact leaves company — new decision-maker doesn't know you</li>
+      <li>They're running a search and didn't call you first</li>
+      <li>They ask "what have you done for us lately?" — in any form</li>
+    </ul>
+
+    <div class="info-box" style="margin-top: 28px;">
+      <div class="info-title">The North Star</div>
+      <p>Your goal is to be the first call they make when anything real estate-related comes up — a lease question, a friend who's looking for space, a podcast they heard about the market. That comes from being consistently useful, consistently present, and consistently honest. It takes years to build and 90 days of silence to lose.</p>
+    </div>
+  </section>
+
+</div><!-- end #main -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('active'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  event.target.classList.add('active');
+}
+
+function showStage(index, clicked) {
+  document.querySelectorAll('.stage-detail').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.stage-pill').forEach(p => p.classList.remove('selected'));
+  const detail = document.getElementById('stage-' + index);
+  if (detail) detail.classList.add('active');
+  clicked.classList.add('selected');
+}
+</script>
+
+</body>
+</html>
